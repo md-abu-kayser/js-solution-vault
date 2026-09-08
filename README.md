@@ -16,15 +16,15 @@
   </a>
 
   <a href="https://react.dev/reference/react">
-    <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=111827" alt="React 19 Official Docs" />
+    <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=111827" alt="React Official Docs" />
   </a>
 
   <a href="https://www.typescriptlang.org/docs/">
-    <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.8 Official Docs" />
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript Official Docs" />
   </a>
 
   <a href="https://vite.dev/guide/">
-    <img src="https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 6 Official Docs" />
+    <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite Official Docs" />
   </a>
 
   <a href="https://opensource.org/license/mit/">
@@ -32,18 +32,6 @@
   </a>
 
   <img src="https://img.shields.io/badge/Problems-136%2B-2563EB?style=for-the-badge" alt="136+ Problems" />
-</p>
-
-
-<p align="center">
-  <a href="#overview">Overview</a> •
-  <a href="#features">Features</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#tech-stack">Tech Stack</a> •
-  <a href="#getting-started">Getting Started</a> •
-  <a href="#adding-a-problem">Contributing Problems</a> •
-  <a href="#testing-and-quality">Testing</a> •
-  <a href="#roadmap">Roadmap</a>
 </p>
 
 ---
