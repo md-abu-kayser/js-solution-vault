@@ -31,7 +31,9 @@
     <img src="https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge" alt="MIT License" />
   </a>
 
-  <img src="https://img.shields.io/badge/Problems-136%2B-2563EB?style=for-the-badge" alt="136+ Problems" />
+  <a href="https://js-solution-vault.vercel.app/">
+    <img src="https://img.shields.io/badge/Problems-2563EB?style=for-the-badge" alt="Problems" />
+  </a>
 </p>
 
 ---
