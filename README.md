@@ -14,12 +14,26 @@
   <a href="https://github.com/md-abu-kayser/js-solution-vault">
     <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository" />
   </a>
+
+  <a href="https://react.dev/reference/react">
+    <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=111827" alt="React 19 Official Docs" />
+  </a>
+
+  <a href="https://www.typescriptlang.org/docs/">
+    <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.8 Official Docs" />
+  </a>
+
+  <a href="https://vite.dev/guide/">
+    <img src="https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 6 Official Docs" />
+  </a>
+
+  <a href="https://opensource.org/license/mit/">
+    <img src="https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge" alt="MIT License" />
+  </a>
+
   <img src="https://img.shields.io/badge/Problems-136%2B-2563EB?style=for-the-badge" alt="136+ Problems" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=111827" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.8" />
-  <img src="https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 6" />
-  <img src="https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge" alt="MIT License" />
 </p>
+
 
 <p align="center">
   <a href="#overview">Overview</a> •
