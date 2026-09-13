@@ -1,360 +1,194 @@
 # JS SolutionVault
 
 <p align="center">
-  <strong>Interactive JavaScript Problem-Solving Workspace</strong>
+
+<strong>Interactive JavaScript Problem-Solving Workspace</strong>
+
 </p>
 
 <p align="center">
-  Practice <strong>136+ JavaScript problems</strong> through executable inputs,
-  searchable categories, readable solver implementations, and
-  Gemini-powered explanations.
+
+Practice <strong>136+ JavaScript problems</strong> through executable inputs,
+searchable categories, readable solver implementations, and
+Gemini-powered explanations.
+
 </p>
 
 <p align="center">
+
   <a href="https://github.com/md-abu-kayser/js-solution-vault">
     <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository" />
   </a>
-
   <a href="https://react.dev/reference/react">
     <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=111827" alt="React Official Docs" />
   </a>
-
   <a href="https://www.typescriptlang.org/docs/">
     <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript Official Docs" />
   </a>
-
   <a href="https://vite.dev/guide/">
     <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite Official Docs" />
   </a>
-
   <a href="https://opensource.org/license/mit/">
     <img src="https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge" alt="MIT License" />
   </a>
-
   <a href="https://js-solution-vault.vercel.app/">
     <img src="https://img.shields.io/badge/Problems-2563EB?style=for-the-badge" alt="Problems" />
   </a>
+
 </p>
 
 ---
 
 ## Overview
 
-**JS SolutionVault** is a browser-based JavaScript problem-solving workspace built around a simple idea:
+**JS SolutionVault** is an interactive JavaScript problem-solving application built with **React, TypeScript, and Vite**.
 
-> **Practice the problem, run the solution, inspect the implementation, and understand the reasoning behind it.**
-
-The application combines a structured problem catalog with an interactive execution experience.
-
-Each problem can provide:
-
-- A clear problem definition
-- Typed input controls
-- An executable solver
-- Human-readable solution code
-- Copy-to-clipboard support
-- Curated explanation content
-- AI-generated explanations through Gemini
-
-The project is designed to serve two purposes simultaneously:
-
-### Learning Resource
-
-Developers can practice JavaScript problems interactively instead of reading disconnected code snippets.
-
-### Engineering Demonstration
-
-The repository demonstrates how a React + TypeScript application can separate UI concerns, domain content, executable logic, and external service integrations.
-
----
-
-# Product Philosophy
-
-Traditional problem repositories often look like:
+Instead of presenting problems as static code snippets, it gives users a complete practice loop:
 
 ```text
-Problem → Answer
+Choose a problem
+      ↓
+Enter input
+      ↓
+Run the solver
+      ↓
+Inspect the implementation
+      ↓
+Read the explanation
+      ↓
+Ask AI for deeper understanding
 ```
 
-JS SolutionVault expands that model:
-
-```text id="m1w6t7"
-Problem
-   ↓
-Understand Input
-   ↓
-Run Solution
-   ↓
-Inspect Implementation
-   ↓
-Read Explanation
-   ↓
-Ask AI
-   ↓
-Review & Learn
-```
-
-The goal is not merely to increase the number of solved problems.
-
-The goal is to make each problem **understandable, executable, and reusable as a learning artifact**.
+The project is designed to demonstrate both **problem-solving ability** and **modern frontend engineering practices**.
 
 ---
 
-# Features
+## Why It Exists
 
-## Problem Catalog
+Most programming-practice repositories stop at:
 
-The application currently organizes **136+ exercises** across multiple problem categories.
+```text
+Problem → Solution
+```
 
-Current categories include:
+JS SolutionVault extends that into:
 
-- Arrays
-- Strings
-- Calculators
-- Checkers
-- Converters
-- Advanced JavaScript logic
+```text
+Problem → Execute → Inspect → Understand → Improve
+```
 
-Each category represents a consistent content boundary rather than a separate UI implementation.
+The goal is simple:
+
+> Make JavaScript practice executable, understandable, and reusable.
 
 ---
 
-## Interactive Solvers
+## Core Features
 
-Problems are not presented as static documentation.
+### Interactive Problem Solving
 
-Users can:
+Each problem provides:
 
-```text id="k3ovx1"
-Select Problem
-      ↓
-Enter Input
-      ↓
-Execute Solver
-      ↓
-Read Result
-```
+- Structured input controls
+- Executable solver logic
+- Immediate results
+- Readable source code
+- Copy-to-clipboard support
 
-The shared `ProblemCard` component is responsible for rendering the input controls and executing the associated solver.
+### Search & Categories
 
----
+Users can discover problems through:
 
-## Search & Discovery
+- Title-based search
+- Category navigation
+- Problem counts
+- Debounced filtering
 
-The problem catalog supports title-based search.
+Search currently uses a **300 ms debounce** to avoid unnecessary filtering while typing.
 
-Search input is debounced to reduce unnecessary filtering work while users are typing, with the current implementation using a **300 ms debounce**.
+### AI-Powered Explanations
 
-Conceptually:
+Selected problems and their solver implementations can be sent through the Gemini integration to generate Markdown explanations.
 
-```text id="56x8p2"
-User Types
-    ↓
-Debounce 300ms
-    ↓
-Filter Catalog
-    ↓
-Update Results
-```
-
-This keeps the search interaction responsive without performing a filter operation for every keystroke.
-
----
-
-## Category Navigation
-
-The sidebar provides category-based navigation and exposes problem counts derived from the catalog.
-
-This gives users two complementary discovery strategies:
-
-```text id="n3u0qz"
-Search by Title
-       OR
-Browse by Category
-```
-
----
-
-## Solver Inspection
-
-Each problem allows users to inspect the implementation used by the application.
-
-The intended workflow is:
-
-```text id="y6s1gv"
-Run Solution
-     ↓
-Expand Solution
-     ↓
-Inspect Source
-     ↓
-Copy Implementation
-```
-
-This turns the application into both an execution environment and a reference library.
-
----
-
-## AI-Powered Explanations
-
-The application integrates Gemini through a dedicated service boundary.
-
-The AI workflow is conceptually:
-
-```text id="qg3gqj"
-Selected Problem
-      ↓
-Selected Solver
-      ↓
-Gemini Service
-      ↓
-Generated Markdown Explanation
-      ↓
-Rendered in UI
-```
-
-The repository currently isolates this integration inside:
+The external AI logic is isolated behind:
 
 ```text
 src/services/geminiService.ts
 ```
 
-This keeps provider-specific logic outside the primary problem and UI modules.
+This keeps provider-specific logic separate from UI and problem-domain code.
 
----
+### Responsive UI
 
-## Responsive Navigation
-
-The desktop sidebar adapts into a mobile navigation drawer for smaller screens.
-
-The interface therefore maintains the same core information architecture across:
+The application is designed for:
 
 - Desktop
 - Tablet
 - Mobile
 
----
+The desktop navigation adapts into a mobile drawer while maintaining the same information architecture.
 
-## Theme Support
+### Theme Support
 
-The application supports:
+Supported themes:
 
-- Light theme
-- Dark theme
-- System theme
-
-Theme selection is exposed through the header interface.
+- Light
+- Dark
+- System
 
 ---
 
-# Problem Categories
+## Problem Categories
 
-The current catalog is divided into focused areas.
+| Category    | Focus                                           |
+| ----------- | ----------------------------------------------- |
+| Arrays      | Searching, transformation, aggregation, sorting |
+| Strings     | Manipulation, validation, string processing     |
+| Calculators | Arithmetic and numeric utilities                |
+| Checkers    | Validation and classification                   |
+| Converters  | Format and unit conversion                      |
+| Advanced    | More involved JavaScript logic                  |
 
-| Category    | Purpose                                                                   |
-| ----------- | ------------------------------------------------------------------------- |
-| Arrays      | Searching, aggregation, transformation, sorting, and set-style operations |
-| Strings     | String manipulation and validation                                        |
-| Calculators | Arithmetic and numeric utilities                                          |
-| Checkers    | Boolean validation and classification                                     |
-| Converters  | Format and unit conversion problems                                       |
-| Advanced    | More involved JavaScript logic and data manipulation                      |
-
-The category organization is part of the domain model rather than hard-coded into individual UI components.
+The catalog is organized around a shared problem model rather than separate UI implementations.
 
 ---
 
-# Product Flow
+## Architecture
 
-A typical session looks like this:
+JS SolutionVault follows a data-driven architecture:
 
-```text id="rjr9xk"
-┌──────────────────────┐
-│ Choose Category      │
-└──────────┬───────────┘
-           ↓
-┌──────────────────────┐
-│ Search / Browse      │
-└──────────┬───────────┘
-           ↓
-┌──────────────────────┐
-│ Open Problem         │
-└──────────┬───────────┘
-           ↓
-┌──────────────────────┐
-│ Enter Input          │
-└──────────┬───────────┘
-           ↓
-┌──────────────────────┐
-│ Run Solver           │
-└──────────┬───────────┘
-           ↓
-┌──────────────────────┐
-│ Inspect Code         │
-└──────────┬───────────┘
-           ↓
-┌──────────────────────┐
-│ Read / Generate      │
-│ Explanation          │
-└──────────┬───────────┘
-           ↓
-┌──────────────────────┐
-│ Continue Practice    │
-└──────────────────────┘
+```text
+React UI
+   │
+   ▼
+Problem Metadata
+   │
+   ▼
+Solver Logic
+   │
+   ├──► Explanations
+   │
+   └──► Gemini Service
 ```
 
-The documented application flow follows this same progression from discovery to execution and explanation.
+The main responsibilities are separated into:
+
+| Layer             | Responsibility                      |
+| ----------------- | ----------------------------------- |
+| UI                | Rendering, navigation, interaction  |
+| Problem Metadata  | Titles, categories, inputs, actions |
+| Solver Layer      | Executable problem-solving logic    |
+| Explanation Layer | Educational content                 |
+| Service Layer     | External API integration            |
+| Hooks             | Reusable interaction behavior       |
+
+This separation keeps the application easier to extend and maintain.
 
 ---
 
-# Architecture
+## Data-Driven Problem Model
 
-The application separates four major responsibilities:
-
-```text id="9zbdc3"
-┌─────────────────────────────────────────────┐
-│                  React UI                   │
-│                                             │
-│ Header / Sidebar / Grid / ProblemCard       │
-└───────────────────┬─────────────────────────┘
-                    │
-                    ▼
-┌─────────────────────────────────────────────┐
-│              Problem Domain                 │
-│                                             │
-│ Metadata / Inputs / Solvers / Explanations  │
-└───────────────────┬─────────────────────────┘
-                    │
-                    ▼
-┌─────────────────────────────────────────────┐
-│              Service Boundary               │
-│                                             │
-│             Gemini Integration              │
-└─────────────────────────────────────────────┘
-```
-
-This separation is one of the central architectural decisions of the repository.
-
----
-
-# Architecture Responsibilities
-
-| Layer             | Responsibility                                         |
-| ----------------- | ------------------------------------------------------ |
-| UI                | Rendering, navigation, input interaction               |
-| Problem Metadata  | Titles, categories, input definitions, action labels   |
-| Solver Layer      | Executable JavaScript logic                            |
-| Explanation Layer | Curated educational content                            |
-| Service Layer     | External API integrations                              |
-| Hooks             | Reusable interaction behavior such as debounced search |
-
----
-
-# Data Model
-
-The shared `Problem` contract is intentionally small.
-
-Current structure:
+Problems follow a shared contract so the same UI can support many different exercises.
 
 ```ts
 interface Problem {
@@ -367,74 +201,28 @@ interface Problem {
 }
 ```
 
-This contract allows the shared UI to render and execute different problems without introducing a custom component for every exercise.
+This means a new problem generally requires:
+
+```text
+Add metadata
+    +
+Add solver
+    +
+Register problem
+```
+
+instead of creating a new React component for every exercise.
 
 ---
 
-# Why the Data Model Matters
+## Repository Structure
 
-Without a shared model, each new problem could require:
-
-```text id="w1f76p"
-New Problem
-   ↓
-New Component
-   ↓
-New Input Logic
-   ↓
-New Execution Logic
-   ↓
-New UI
-```
-
-The current architecture instead aims for:
-
-```text id="a2l4uz"
-New Problem
-   ↓
-Add Data
-   ↓
-Add Solver
-   ↓
-Register
-   ↓
-Existing UI Handles It
-```
-
-This significantly lowers the cost of extending the problem library.
-
----
-
-# Input Abstraction
-
-Problem inputs define their own rendering information.
-
-An input can describe:
-
-```text id="m2qqp1"
-Label
-Input Type
-Placeholder
-Minimum Value
-Default Value
-```
-
-The shared `ProblemCard` can then translate that metadata into the appropriate control.
-
-This is a practical example of **configuration-driven UI**.
-
----
-
-# Repository Structure
-
-```text id="n4h18f"
+```text
 js-solution-vault/
 │
 ├── public/
-│   └── static assets
 │
 ├── src/
-│   │
 │   ├── components/
 │   │   ├── Header.tsx
 │   │   ├── Footer.tsx
@@ -452,12 +240,7 @@ js-solution-vault/
 │   │   │   ├── problems.ts
 │   │   │   ├── solvers.ts
 │   │   │   └── explanations.ts
-│   │   │
 │   │   ├── strings/
-│   │   │   ├── problems.ts
-│   │   │   ├── solvers.ts
-│   │   │   └── explanations.ts
-│   │   │
 │   │   ├── calculators/
 │   │   ├── checkers/
 │   │   ├── converters/
@@ -467,12 +250,10 @@ js-solution-vault/
 │   ├── services/
 │   │   └── geminiService.ts
 │   │
-│   └── ...
+│   ├── App.tsx
+│   ├── index.tsx
+│   └── types.ts
 │
-├── App.tsx
-├── index.tsx
-├── index.html
-├── types.ts
 ├── package.json
 ├── tsconfig.json
 ├── vite.config.ts
@@ -480,88 +261,55 @@ js-solution-vault/
 └── README.md
 ```
 
-The current source layout separates UI components, hooks, problem modules, and external services.
-
 ---
 
-# Problem Module Convention
+## Problem Module Convention
 
-Every problem category should follow the same convention:
+Each category follows a predictable structure:
 
-```text id="3j3ii8"
+```text
 src/problems/<category>/
-│
 ├── problems.ts
 ├── solvers.ts
 └── explanations.ts
 ```
 
-This convention keeps content predictable.
+### `problems.ts`
+
+Defines problem metadata and input configuration.
+
+### `solvers.ts`
+
+Contains executable, UI-independent solution logic.
+
+A solver should ideally:
+
+- Validate input
+- Execute the required algorithm
+- Handle relevant edge cases
+- Return a predictable result
+
+### `explanations.ts`
+
+Contains educational content covering the approach, reasoning, JavaScript concepts, and relevant edge cases.
 
 ---
 
-# `problems.ts`
+## Adding a New Problem
 
-Responsible for problem metadata.
+A typical new problem follows this flow:
 
-Typical responsibilities:
-
-```text id="7kiw9p"
-Problem Title
-Category
-Solver Name
-Inputs
-Button Text
+```text
+1. Create solver
+2. Add problem metadata
+3. Add explanation
+4. Register problem
+5. Run validation
 ```
 
----
+Example solver:
 
-# `solvers.ts`
-
-Contains the executable implementation.
-
-Solvers should ideally:
-
-- Parse the supplied input
-- Validate required assumptions
-- Execute the algorithm
-- Return a display-ready result
-
-The repository explicitly follows a solver-oriented model where functions are separated from metadata and presentation.
-
----
-
-# `explanations.ts`
-
-Contains curated explanations associated with the solver.
-
-These explanations can describe:
-
-- The approach
-- Important JavaScript concepts
-- The reasoning behind the implementation
-- Edge cases
-- Complexity considerations
-
----
-
-# Adding a Problem
-
-Adding a new problem should not require creating a new React component.
-
-## 1. Create or Choose a Category
-
-```text id="ktsfqd"
-src/problems/arrays/
-```
-
----
-
-## 2. Create the Solver
-
-Example:
-
-```ts id="3v7yk7"
+```ts
 export const solveFactorial = (inputs: Record<string, string>): string => {
   const number = Number(inputs.number);
 
@@ -579,186 +327,73 @@ export const solveFactorial = (inputs: Record<string, string>): string => {
 };
 ```
 
----
-
-## 3. Register Problem Metadata
-
-```ts id="8eq3sr"
-{
-  title: "Factorial Calculator",
-  category: Category.Calculator,
-  solverName: "solveFactorial",
-  inputs: [
-    {
-      id: "number",
-      label: "Enter a non-negative integer:",
-      type: InputType.Number,
-      placeholder: "5",
-      min: 0,
-      defaultValue: 5
-    }
-  ],
-  buttonText: "Calculate Factorial",
-  solver: Solvers.solveFactorial
-}
-```
+After registration, the existing problem UI can render and execute it without introducing another React component.
 
 ---
 
-## 4. Add Explanation
+## Tech Stack
 
-```ts id="gl4grf"
-export const CALCULATOR_EXPLANATIONS: Record<string, string> = {
-  solveFactorial: `
-The solver multiplies every integer from 2 through the
-input value and stores the running product in result.
-`,
-};
-```
-
----
-
-## 5. Register the Category
-
-If a new category is introduced:
-
-```text id="59h69w"
-types.ts
-   ↓
-src/problems/index.ts
-   ↓
-Category Directory
-```
-
-The current README documents centralized category registration through `src/problems/index.ts`.
+| Technology         | Purpose                            |
+| ------------------ | ---------------------------------- |
+| **React 19**       | Component-based user interface     |
+| **TypeScript 5.8** | Type safety and domain contracts   |
+| **Vite 6**         | Development and production tooling |
+| **Tailwind CSS**   | UI styling                         |
+| **@google/genai**  | Gemini-powered explanations        |
+| **ESLint**         | Code quality                       |
+| **Prettier**       | Formatting                         |
 
 ---
 
-## 6. Verify the Feature
+## Getting Started
 
-Run:
-
-```bash id="8kiv18"
-npm run build
-npm run dev
-```
-
-Verify:
-
-```text id="8e6q98"
-✓ Problem appears
-✓ Correct category
-✓ Inputs render correctly
-✓ Valid input executes
-✓ Invalid input is handled
-✓ Search finds the problem
-✓ Solver source is visible
-✓ Explanation renders correctly
-```
-
----
-
-# Tech Stack
-
-## Frontend
-
-| Technology     | Role                                       |
-| -------------- | ------------------------------------------ |
-| React 19       | Component-based UI                         |
-| TypeScript 5.8 | Type safety and domain contracts           |
-| Vite 6         | Development server and production bundling |
-| Tailwind CSS   | Utility-first styling                      |
-
-These are the primary technologies identified by the current repository documentation.
-
----
-
-## AI Integration
-
-| Technology      | Role                        |
-| --------------- | --------------------------- |
-| `@google/genai` | Gemini-powered explanations |
-
-The AI integration is isolated through `geminiService.ts`.
-
----
-
-## Tooling
-
-| Tool       | Purpose              |
-| ---------- | -------------------- |
-| TypeScript | Static type checking |
-| Vite       | Build tooling        |
-| ESLint     | Code quality         |
-| Prettier   | Formatting           |
-| Git        | Version control      |
-
----
-
-# Getting Started
-
-## Prerequisites
-
-Install:
+### Prerequisites
 
 - Node.js 18+
 - npm 9+
 - Git
-- Google Gemini API key for the explanation feature
-
-The project currently documents Node.js 18+ and npm 9+ as prerequisites.
-
----
-
-# Installation
 
 Clone the repository:
 
-```bash id="9fjmj1"
+```bash
 git clone https://github.com/md-abu-kayser/js-solution-vault.git
 ```
 
-Navigate to the project:
+Enter the project:
 
-```bash id="ydu9mc"
+```bash
 cd js-solution-vault
 ```
 
 Install dependencies:
 
-```bash id="k0ofcc"
+```bash
 npm install
 ```
 
 ---
 
-# Environment Configuration
+## Environment Configuration
 
 Create:
 
-```text id="4uk1ws"
+```text
 .env.local
 ```
 
 Add:
 
-```env id="1w7pgi"
+```env
 VITE_GEMINI_API_KEY=your_gemini_api_key
 ```
 
-The repository currently documents `VITE_GEMINI_API_KEY` as the required client-side configuration for the Gemini integration.
+### Security Note
 
-## Security Note
+`VITE_` variables are exposed to the frontend bundle and should **not** be treated as private server-side secrets.
 
-A `VITE_` environment variable is exposed to the frontend bundle.
+For a production system requiring credential protection, a safer architecture is:
 
-Therefore:
-
-> **Do not treat `VITE_GEMINI_API_KEY` as a secure server-side secret.**
-
-For a production deployment where the provider credential must remain private, the preferred architecture is:
-
-```text id="m91a4p"
+```text
 Browser
    ↓
 Backend API
@@ -766,71 +401,61 @@ Backend API
 Gemini
 ```
 
-rather than:
+rather than calling the provider directly from the browser.
 
-```text id="fbk9ab"
-Browser
-   ↓
-Gemini API
-```
-
-This repository's current setup is appropriate for its existing frontend-oriented integration, but the backend-proxy architecture is the stronger option for private credentials.
+Never commit real credentials to Git.
 
 ---
 
-# Development
+## Development
 
 Start the development server:
 
-```bash id="3j0knn"
+```bash
 npm run dev
 ```
 
-Vite normally serves the application at:
-
-```text id="98qop5"
-http://localhost:5173
-```
-
-The exact URL printed by Vite should be treated as authoritative.
+Vite will print the local development URL in the terminal.
 
 ---
 
-# Production Build
+## Production Build
 
-Create a production bundle:
+Create a production build:
 
-```bash id="w4dshp"
+```bash
 npm run build
 ```
 
-Preview the production build locally:
+Preview the production build:
 
-```bash id="8r0yjq"
+```bash
 npm run preview
 ```
 
-The current repository uses these commands for development, build, and local production preview.
+The build output is generated in:
+
+```text
+dist/
+```
 
 ---
 
-# Available Scripts
+## Available Scripts
 
-| Command           | Description                             |
-| ----------------- | --------------------------------------- |
-| `npm run dev`     | Start Vite development server           |
-| `npm run build`   | Type-check and create production bundle |
-| `npm run preview` | Serve the production bundle locally     |
-
-These commands are documented in the current repository setup.
+| Command           | Purpose                                |
+| ----------------- | -------------------------------------- |
+| `npm run dev`     | Start development server               |
+| `npm run build`   | Type-check and create production build |
+| `npm run preview` | Preview the production build           |
 
 ---
 
-# Quality Practices
+## Quality Standards
 
-The project should maintain a clear separation between:
+The project is built around a few core engineering principles:
 
-```text id="ox54r4"
+```text
 UI State
    ≠
 Problem Data
@@ -840,61 +465,40 @@ Solver Logic
 External Services
 ```
 
-This reduces coupling and makes individual pieces easier to reason about.
+### Solver Expectations
 
----
+Solvers should be:
 
-# Solver Quality Standards
+- Deterministic
+- Readable
+- Independently testable
+- UI-independent
+- Explicit about invalid input
+- Robust against relevant edge cases
 
-A good solver should:
+### Error Handling
 
-```text id="d1t3x6"
-✓ Validate assumptions
-✓ Produce deterministic results
-✓ Have a clear function signature
-✓ Avoid React-specific logic
-✓ Handle relevant edge cases
-✓ Remain independently testable
-✓ Prefer readable implementation
-```
-
----
-
-# Error Handling
-
-User input errors should provide actionable feedback.
+Invalid user input should fail clearly.
 
 Example:
 
-```ts id="g1r1qn"
+```ts
 if (!Number.isInteger(number) || number < 0) {
   throw new Error("Enter a non-negative integer.");
 }
 ```
 
-The goal is to fail clearly rather than silently producing an unexpected result.
+The application should prefer actionable feedback over silent failures.
 
 ---
 
-# Testing Strategy
+## Testing Direction
 
-The repository's architecture makes solver-level testing straightforward.
-
-The recommended testing boundary is:
-
-```text id="u67ncc"
-Problem Definition
-       ↓
-Solver Function
-       ↓
-Expected Result
-```
-
-A future unit test can validate the solver without mounting React components.
+The architecture naturally supports solver-level testing without mounting the React application.
 
 Example:
 
-```ts id="r8j3do"
+```ts
 import { describe, expect, it } from "vitest";
 import { solveYourProblem } from "../src/problems/arrays/solvers";
 
@@ -905,44 +509,9 @@ describe("solveYourProblem", () => {
 });
 ```
 
----
+Recommended validation flow:
 
-# Testing Priorities
-
-As the repository grows, prioritize:
-
-### Correctness
-
-Does the solver return the expected result?
-
-### Edge Cases
-
-Does it handle:
-
-- Empty input
-- Minimum values
-- Maximum reasonable values
-- Invalid input
-- Duplicate values
-- Unexpected formatting
-
-where applicable?
-
-### Regression Safety
-
-Does a new change break an existing problem?
-
-### UI Integration
-
-Does the problem still render and execute correctly through the shared `ProblemCard`?
-
----
-
-# Recommended Validation Pipeline
-
-A mature version of the repository should follow:
-
-```text id="td93cv"
+```text
 Type Check
     ↓
 Lint
@@ -950,320 +519,69 @@ Lint
 Unit Tests
     ↓
 Production Build
-    ↓
-Deploy
 ```
 
-Recommended scripts:
-
-```bash id="klsekw"
-npm run typecheck
-npm run lint
-npm test
-npm run build
-```
-
-Only introduce scripts that are actually configured in `package.json`.
+Only enable commands that are actually configured in `package.json`.
 
 ---
 
-# Performance Considerations
+## Performance
 
-The architecture already includes a few practical performance considerations.
+The current implementation already uses practical frontend patterns such as:
 
-## Debounced Search
+- Debounced search
+- Reusable rendering components
+- Data-driven problem definitions
+- Separated service integrations
 
-Title search waits 300 ms before filtering.
+Potential future improvements include:
 
-## Shared Components
+```text
+Lazy-loaded categories
+      ↓
+Smaller content modules
+      ↓
+Optimized search
+      ↓
+Memoized derived data
+      ↓
+Large-list virtualization
+```
 
-A reusable `ProblemCard` avoids creating separate rendering logic for every problem.
-
-## Data-Driven Content
-
-Problem metadata is separated from the UI so the application can scale its problem library without multiplying component implementations.
+These are future optimization opportunities, not assumptions about the current implementation.
 
 ---
 
-# Future Performance Improvements
+## Deployment
 
-As the catalog grows significantly, consider:
-
-```text id="z3zxhl"
-Lazy-load problem categories
-        ↓
-Split large content modules
-        ↓
-Optimize search indexing
-        ↓
-Memoize expensive derived data
-        ↓
-Virtualize very large problem lists
-```
-
-These are future optimization opportunities rather than claims about the current implementation.
-
----
-
-# Deployment
-
-Because the application is built with Vite, the production output can be deployed as a static frontend.
-
-Build:
-
-```bash id="xj4lx0"
-npm run build
-```
-
-Output:
-
-```text id="j1jdy3"
-dist/
-```
-
-Potential deployment targets include:
+The application produces a static Vite build and can be deployed to platforms such as:
 
 - GitHub Pages
 - Vercel
 - Netlify
 - Cloudflare Pages
 
----
+Typical deployment flow:
 
-# GitHub Pages Deployment Model
-
-```text id="il47sp"
+```text
 Git Push
    ↓
-GitHub Actions
+Install Dependencies
    ↓
-npm ci
-   ↓
-npm run build
-   ↓
-dist/
-   ↓
-GitHub Pages
-```
-
-A future CI workflow can automate this process.
-
----
-
-# CI/CD Direction
-
-Recommended checks for every pull request:
-
-```text id="m9swd9"
-Install
-  ↓
-Type Check
-  ↓
-Lint
-  ↓
-Test
-  ↓
 Build
-```
-
-Example future workflow:
-
-```yaml id="9io3mu"
-name: CI
-
-on:
-  push:
-  pull_request:
-
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
-          cache: npm
-
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
-```
-
-This should be added only after the associated project scripts exist.
-
----
-
-# Accessibility Considerations
-
-A professional frontend should treat accessibility as part of the component contract.
-
-Future quality gates should cover:
-
-```text id="7n7dj4"
-Keyboard navigation
-Semantic HTML
-Visible focus states
-Accessible labels
-Color contrast
-Screen-reader-friendly controls
-Responsive interaction
-```
-
-These should be verified as the UI evolves.
-
----
-
-# Security Considerations
-
-## API Keys
-
-Never commit real Gemini credentials.
-
-Use:
-
-```text id="9fu93c"
-.env.local
-```
-
-and keep it out of source control.
-
-## Client-Side Secrets
-
-Do not assume frontend environment variables are private.
-
-For sensitive production credentials, use:
-
-```text id="c7elkb"
-Client
-  ↓
-Backend
-  ↓
-Provider
-```
-
-## External Input
-
-All user-entered values should be treated as untrusted input and validated before being passed to solver logic.
-
----
-
-# Engineering Decisions
-
-## Why Separate Solvers?
-
-Because solver logic is the reusable core of every exercise.
-
-```text id="w2m2dg"
-UI
- │
- └── calls solver
-        │
-        └── returns result
-```
-
-This allows the same solver to eventually be reused by:
-
-- Unit tests
-- Benchmarks
-- CLI tools
-- APIs
-- Other UI implementations
-
----
-
-## Why Separate Explanations?
-
-Because explanation is educational content, not application rendering logic.
-
-This makes it possible to:
-
-```text id="5lbx0e"
-Change UI
-without rewriting explanations
-```
-
-and:
-
-```text id="s7m3n0"
-Improve explanations
-without modifying solver logic
+   ↓
+Deploy dist/
 ```
 
 ---
 
-## Why Use a Service Boundary?
+## Contribution
 
-External providers should not be deeply coupled to components.
+Contributions should be focused, understandable, and easy to review.
 
-Current structure:
+Recommended branch names:
 
-```text id="fah0g3"
-ProblemCard / UI
-       ↓
-geminiService.ts
-       ↓
-Google Gemini
-```
-
-This creates a clear integration boundary.
-
----
-
-# Adding a New Category
-
-When the existing categories are no longer sufficient:
-
-```text id="q3j9z7"
-1. Add enum/category definition
-2. Create category directory
-3. Add problems.ts
-4. Add solvers.ts
-5. Add explanations.ts
-6. Register in index.ts
-7. Verify navigation
-8. Verify counts
-9. Verify search
-10. Build
-```
-
-This follows the current repository's centralized aggregation approach.
-
----
-
-# Contribution Workflow
-
-Contributions should be small, focused, and easy to review.
-
-```text id="vsqgpt"
-Issue / Idea
-     ↓
-Create Branch
-     ↓
-Implement
-     ↓
-Add / Update Content
-     ↓
-Validate
-     ↓
-Commit
-     ↓
-Pull Request
-     ↓
-Review
-```
-
----
-
-# Branch Naming
-
-Recommended:
-
-```text id="5weuv8"
+```text
 feature/add-recursion-problems
 fix/search-filter
 refactor/problem-model
@@ -1271,26 +589,10 @@ docs/readme-update
 test/solver-coverage
 ```
 
-Avoid:
+Recommended commit style:
 
-```text id="f7h5d8"
-new
-test
-changes
-final
-branch1
-```
-
----
-
-# Commit Convention
-
-Use Conventional Commit-style messages.
-
-Examples:
-
-```text id="s2v5w6"
-feat(problems): add recursion category
+```text
+feat(problems): add recursion problems
 fix(search): correct debounced filtering
 refactor(solvers): normalize input handling
 docs(readme): improve architecture documentation
@@ -1299,82 +601,55 @@ chore(deps): update frontend dependencies
 ci(github): add build validation
 ```
 
----
+Before opening a pull request:
 
-# Pull Request Checklist
-
-Before opening a PR:
-
-```text id="6kyczt"
-[ ] Change is focused
-[ ] Naming follows existing conventions
-[ ] New problem follows the content model
-[ ] Solver is validated
-[ ] Explanation is included
-[ ] Search works
-[ ] UI remains responsive
-[ ] Build passes
-[ ] Documentation is updated where necessary
-[ ] No secrets are committed
+```text
+✓ Solver works
+✓ Inputs are validated
+✓ Explanation is included
+✓ Search works
+✓ UI remains responsive
+✓ Build passes
+✓ Documentation is updated when needed
+✓ No secrets are committed
 ```
 
 ---
 
-# Roadmap
+## Roadmap
 
-## Content
+The project is designed to evolve from a problem library into a more complete learning platform.
 
-```text id="t70cih"
-[ ] Expand problem library
-[ ] Add difficulty metadata
-[ ] Add tags
-[ ] Add complexity analysis
-[ ] Add multiple solution strategies
-[ ] Add edge-case documentation
-```
+### Learning
 
-## Learning
+- Difficulty metadata
+- Tags
+- Complexity analysis
+- Multiple solution strategies
+- Progress tracking
+- Favorites
+- Practice sessions
+- Learning streaks
 
-```text id="v8iw14"
-[ ] Progress tracking
-[ ] Favorites / bookmarks
-[ ] Practice sessions
-[ ] Difficulty-based filtering
-[ ] Personalized recommendations
-[ ] Learning streaks
-```
+### Engineering
 
-## Engineering
+- Automated solver tests
+- CI validation
+- Build checks
+- Automated deployment
+- Solver benchmarks
 
-```text id="aqdmpc"
-[ ] Automated unit tests
-[ ] Type-checking CI
-[ ] ESLint CI
-[ ] Build validation
-[ ] Automated deployment
-[ ] Solver benchmark suite
-```
+### AI
 
-## AI
+- Structured explanations
+- Progressive hints
+- Better problem-aware prompting
+- Solution comparison
+- Server-side AI proxy
 
-```text id="inw1s7"
-[ ] Better problem-context prompting
-[ ] Structured explanation format
-[ ] Hint mode
-[ ] Progressive hints
-[ ] Server-side AI proxy
-[ ] AI-assisted solution comparison
-```
+Long term:
 
-The roadmap extends the existing project direction around richer problem discovery, testing, CI, AI integration, and interactive learning.
-
----
-
-# Long-Term Product Direction
-
-The platform can evolve from a solution library into a personalized practice system.
-
-```text id="3kzazv"
+```text
 Problem Library
       ↓
 User Attempts
@@ -1383,100 +658,62 @@ Progress Tracking
       ↓
 Skill Model
       ↓
-Difficulty Recommendation
-      ↓
 Personalized Practice
       ↓
 AI Coaching
 ```
 
-A future architecture could therefore look like:
-
-```text id="bim3m5"
-                     Web Client
-                         │
-             ┌───────────┴───────────┐
-             ▼                       ▼
-       Problem API              AI Gateway
-             │                       │
-             ▼                       ▼
-         Database               AI Provider
-             │
-             ▼
-      Progress / Analytics
-```
-
 ---
 
-# Repository Quality Standards
+## What This Project Demonstrates
 
-The repository should aim to maintain:
+From an engineering and portfolio perspective, JS SolutionVault demonstrates:
 
-```text id="wo2e8z"
-✓ Predictable architecture
-✓ Strong TypeScript contracts
-✓ Reusable UI components
-✓ Independent solver logic
-✓ Consistent content structure
-✓ Explicit validation
-✓ Clear error messages
-✓ Secure configuration
-✓ Reproducible builds
-✓ Meaningful commit history
-✓ Reviewable pull requests
-✓ Up-to-date documentation
-```
-
----
-
-# What This Repository Demonstrates
-
-From a professional portfolio perspective, JS SolutionVault demonstrates more than problem solving.
-
-## Frontend Engineering
+### Frontend Engineering
 
 - React component architecture
-- Responsive UI
-- Reusable components
-- State-driven rendering
+- Responsive UI design
 - Search and filtering
 - Theme management
+- Reusable components
 
-## TypeScript Engineering
+### TypeScript
 
 - Shared domain contracts
 - Typed problem metadata
-- Typed function boundaries
-- Reusable interfaces
+- Typed solver boundaries
+- Configuration-driven UI
 
-## Software Architecture
+### Software Architecture
 
-- Separation of UI and domain content
-- Data-driven rendering
-- Service abstraction
+- Separation of UI and domain logic
+- Independent solver functions
 - Centralized problem registration
+- External service abstraction
 
-## Developer Experience
+### AI Integration
 
-- Vite-based development workflow
-- Structured repository layout
-- Reusable contribution patterns
-- Documentation-driven onboarding
+- Gemini service isolation
+- Context-aware explanations
+- Markdown rendering for generated content
 
-## AI Integration
+### Developer Experience
 
-- External AI service isolation
-- Context-aware explanation workflow
-- Markdown-based AI output rendering
+- Predictable repository structure
+- Consistent content conventions
+- Reproducible local setup
+- Contribution-friendly workflow
 
 ---
 
-# Why This Repository Is Useful
+## Why It Matters
 
-The repository provides a practical intersection of:
+JS SolutionVault is intentionally more than a collection of JavaScript answers.
 
-```text id="y1oh43"
-JavaScript Practice
+It combines:
+
+```text
+JavaScript Problem Solving
         +
 TypeScript
         +
@@ -1489,85 +726,68 @@ AI Integration
 Software Architecture
 ```
 
-That combination makes it useful as both a learning tool and an engineering portfolio project.
+The result is a practical demonstration of how a problem-solving platform can be designed as a maintainable frontend application rather than a static collection of snippets.
 
 ---
 
-# Current Scope
+## Documentation Resources
 
-The project currently focuses on a frontend-first interactive problem-solving experience.
-
-Its current architecture is intentionally lightweight:
-
-```text id="zsp1ii"
-React
-  +
-TypeScript
-  +
-Vite
-  +
-Structured Problem Data
-  +
-Gemini Service
-```
-
-Persistent accounts, server-side APIs, full progress storage, and production-grade backend infrastructure are future architectural directions rather than assumptions about the current implementation.
-
----
-
-# Documentation Resources
-
-## JavaScript
+### JavaScript
 
 - [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 - [ECMAScript Specification](https://tc39.es/ecma262/)
 
-## TypeScript
+### TypeScript
 
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
 
-## React
+### React
 
 - [React Documentation](https://react.dev/)
 
-## Vite
+### Vite
 
 - [Vite Documentation](https://vite.dev/)
 
-## Styling
+### Styling
 
 - [Tailwind CSS](https://tailwindcss.com/docs/)
 
-## AI
+### AI
 
 - [Google AI Developer Documentation](https://ai.google.dev/)
 
-## Tooling
+### Tooling
 
 - [ESLint](https://eslint.org/)
 - [Prettier](https://prettier.io/)
 
 ---
 
-# License
+## License
 
 This project is licensed under the **MIT License**.
 
-See the [LICENSE](./LICENSE) file for the complete license text.
+See [`LICENSE`](./LICENSE) for the complete license text.
 
 ---
 
-# Maintainer
+## Maintainer
 
 <p align="center">
-  <strong>Md Abu Kayser</strong>
+
+<strong>Md Abu Kayser</strong>
+
 </p>
 
 <p align="center">
-  Frontend / Full-Stack Web Developer
+
+Frontend / Full-Stack Web Developer
+
 </p>
 
 <p align="center">
+
   <a href="https://github.com/md-abu-kayser">
     GitHub
   </a>
@@ -1575,6 +795,7 @@ See the [LICENSE](./LICENSE) file for the complete license text.
   <a href="mailto:abu.kayser.official@gmail.com">
     Email
   </a>
+
 </p>
 
 For collaboration, technical discussion, portfolio reviews, or professional opportunities, please reach out through GitHub or email.
@@ -1582,13 +803,19 @@ For collaboration, technical discussion, portfolio reviews, or professional oppo
 ---
 
 <p align="center">
-  <a href="#js-solutionvault">⬆ Back to top</a>
+
+<a href="#js-solutionvault">⬆ Back to top</a>
+
 </p>
 
 <p align="center">
-  <strong>Practice. Execute. Understand. Improve.</strong>
+
+<strong>Practice. Execute. Understand. Improve.</strong>
+
 </p>
 
 <p align="center">
-  Built with React, TypeScript, Vite, and a curiosity for better JavaScript.
+
+Built with React, TypeScript, Vite, and a curiosity for better JavaScript.
+
 </p>
